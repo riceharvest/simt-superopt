@@ -1,0 +1,74 @@
+[
+  {
+    "arm": "full",
+    "seed": 42,
+    "champ_cost": 15,
+    "champ_live": 9,
+    "champ_src": "memetic",
+    "cegis_added": 5
+  },
+  {
+    "arm": "full",
+    "seed": 43,
+    "champ_cost": 16,
+    "champ_live": 10,
+    "champ_src": "memetic",
+    "cegis_added": 20
+  },
+  {
+    "arm": "full",
+    "seed": 44,
+    "champ_cost": 14,
+    "champ_live": 8,
+    "champ_src": "memetic",
+    "cegis_added": 23
+  },
+  {
+    "arm": "memetic-only",
+    "seed": 42,
+    "champ_cost": 15,
+    "champ_live": 9,
+    "champ_src": "memetic",
+    "cegis_added": 0
+  },
+  {
+    "arm": "memetic-only",
+    "seed": 43,
+    "champ_cost": 15,
+    "champ_live": 9,
+    "champ_src": "memetic",
+    "cegis_added": 0
+  },
+  {
+    "arm": "memetic-only",
+    "seed": 44,
+    "champ_cost": 15,
+    "champ_live": 9,
+    "champ_src": "memetic",
+    "cegis_added": 1
+  },
+  {
+    "arm": "policy-only",
+    "seed": 42,
+    "champ_cost": 18,
+    "champ_live": 12,
+    "champ_src": "incumbent",
+    "cegis_added": 0
+  },
+  {
+    "arm": "policy-only",
+    "seed": 43,
+    "champ_cost": 18,
+    "champ_live": 12,
+    "champ_src": "incumbent",
+    "cegis_added": 0
+  },
+  {
+    "arm": "policy-only",
+    "seed": 44,
+    "champ_cost": 18,
+    "champ_live": 12,
+    "champ_src": "incumbent",
+    "cegis_added": 0
+  }
+]

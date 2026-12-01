@@ -1,0 +1,206 @@
+[
+  {
+    "task": "H5",
+    "inc_cost": 18,
+    "inc_live": 12,
+    "champ_cost": 14,
+    "champ_live": 8,
+    "champ_src": "memetic",
+    "champ_step": 52,
+    "cegis_added": 32,
+    "best_near_acc": 0.9999327052524614,
+    "dual_2p32": null,
+    "t1b": {
+      "pvc": {
+        "inc_insts": 57,
+        "ch_insts": 58,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "bmg-g21": {
+        "inc_insts": 52,
+        "ch_insts": 53,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "bmg-g31": {
+        "inc_insts": 52,
+        "ch_insts": 53,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "cri": {
+        "inc_insts": 52,
+        "ch_insts": 52,
+        "inc_grf": 64,
+        "ch_grf": 64,
+        "inc_spill": 0,
+        "ch_spill": 0
+      }
+    },
+    "champ_cpp": "r1 = f2u(sycl::reduce_over_group(sg, u2f(r0), sycl::maximum<float>()));\nr2 = (u2f(r1) == u2f(r0)) ? 0xFFFFFFFFu : 0u;\nr3 = r2 << 29;\nr4 = sycl::reduce_over_group(sg, r3, sycl::plus<uint32_t>());\nr5 = (r4 == r3) ? 0xFFFFFFFFu : 0u;\nr5 = (r5 != 0u) ? r3 : r0;\nr0 = f2u(sycl::reduce_over_group(sg, u2f(r5), sycl::maximum<float>()));\nr0 = f2u(u2f(r1) + u2f(r0));"
+  },
+  {
+    "task": "H1_mag",
+    "inc_cost": 37,
+    "inc_live": 37,
+    "champ_cost": 30,
+    "champ_live": 30,
+    "champ_src": "memetic",
+    "champ_step": 1,
+    "cegis_added": 0,
+    "best_near_acc": 0.9723462301587301,
+    "dual_2p32": {
+      "spec": "mxfp4_e2m1_bf16_mag",
+      "cpu_mismatches": 0,
+      "gpu_mismatches": 0,
+      "elapsed_cpu_s": 1.0,
+      "elapsed_gpu_s": 5.206,
+      "cpu_counterexamples": [],
+      "gpu_counterexamples": []
+    },
+    "t1b": {
+      "pvc": {
+        "inc_insts": 32,
+        "ch_insts": 32,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "bmg-g21": {
+        "inc_insts": 27,
+        "ch_insts": 27,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "bmg-g31": {
+        "inc_insts": 27,
+        "ch_insts": 27,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "cri": {
+        "inc_insts": 24,
+        "ch_insts": 24,
+        "inc_grf": 64,
+        "ch_grf": 64,
+        "inc_spill": 0,
+        "ch_spill": 0
+      }
+    },
+    "champ_cpp": "r1 = 0x3E808000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr3 = 0x00000001u;\nr2 = r3 & r2;\nr5 = r4 + r2;\nr1 = 0x3F3F8000u;\nr2 = (u2f(r0) >= u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x3FA08000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x3FDF8000u;\nr2 = (u2f(r0) >= u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x40208000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x405F8000u;\nr2 = (u2f(r0) >= u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x40A08000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr0 = r5;"
+  },
+  {
+    "task": "H2_mag",
+    "inc_cost": 37,
+    "inc_live": 37,
+    "champ_cost": 30,
+    "champ_live": 30,
+    "champ_src": "memetic",
+    "champ_step": 1,
+    "cegis_added": 0,
+    "best_near_acc": 0.9723462301587301,
+    "dual_2p32": {
+      "spec": "deepseek_encode_fp4_mag",
+      "cpu_mismatches": 0,
+      "gpu_mismatches": 0,
+      "elapsed_cpu_s": 2.006,
+      "elapsed_gpu_s": 5.882,
+      "cpu_counterexamples": [],
+      "gpu_counterexamples": []
+    },
+    "t1b": {
+      "pvc": {
+        "inc_insts": 32,
+        "ch_insts": 32,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "bmg-g21": {
+        "inc_insts": 27,
+        "ch_insts": 27,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "bmg-g31": {
+        "inc_insts": 27,
+        "ch_insts": 27,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "cri": {
+        "inc_insts": 24,
+        "ch_insts": 24,
+        "inc_grf": 64,
+        "ch_grf": 64,
+        "inc_spill": 0,
+        "ch_spill": 0
+      }
+    },
+    "champ_cpp": "r1 = 0x3E800000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr3 = 0x00000001u;\nr2 = r3 & r2;\nr5 = r4 | r2;\nr1 = 0x3F400000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x3FA00000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x3FE00000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x40200000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x40600000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr1 = 0x40A00000u;\nr2 = (u2f(r0) > u2f(r1)) ? 0xFFFFFFFFu : 0u;\nr2 = r3 & r2;\nr5 = r5 + r2;\nr0 = r5;"
+  },
+  {
+    "task": "H3_mag",
+    "inc_cost": 18,
+    "inc_live": 18,
+    "champ_cost": 18,
+    "champ_live": 18,
+    "champ_src": "incumbent",
+    "champ_step": 0,
+    "cegis_added": 64,
+    "best_near_acc": 0.9760403726708075,
+    "dual_2p32": null,
+    "t1b": {
+      "pvc": {
+        "inc_insts": 32,
+        "ch_insts": 32,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "bmg-g21": {
+        "inc_insts": 27,
+        "ch_insts": 27,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "bmg-g31": {
+        "inc_insts": 27,
+        "ch_insts": 27,
+        "inc_grf": 128,
+        "ch_grf": 128,
+        "inc_spill": 0,
+        "ch_spill": 0
+      },
+      "cri": {
+        "inc_insts": 24,
+        "ch_insts": 24,
+        "inc_grf": 64,
+        "ch_grf": 64,
+        "inc_spill": 0,
+        "ch_spill": 0
+      }
+    },
+    "champ_cpp": "r1 = 0x46800000u;\nr2 = f2u(u2f(r1) + u2f(r0));\nr2 = r2 - r1;\nr3 = r0 >> 20;\nr4 = 0x00000001u;\nr3 = r4 & r3;\nr5 = 0x44000000u;\nr6 = 0x0007FFFFu;\nr7 = r5 + r0;\nr7 = r7 + r6;\nr7 = r7 + r3;\nr7 = r7 >> 20;\nr8 = 0x0000007Eu;\nr7 = sycl::min(r8, r7);\nr9 = 0x3C800000u;\nr10 = (r9 > r0) ? 0xFFFFFFFFu : 0u;\nr10 = (r10 != 0u) ? r2 : r7;\nr0 = r10;"
+  }
+]
